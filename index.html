@@ -52,6 +52,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .brand {
@@ -63,6 +64,31 @@
 
     .brand span {
       color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* محوّل العملات */
+    .currency-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .currency-select:hover,
+    .currency-select:focus {
+      border-color: var(--accent);
     }
 
     .cart-btn {
@@ -78,6 +104,7 @@
       align-items: center;
       gap: 8px;
       transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
     }
 
     .cart-btn:hover {
@@ -431,9 +458,15 @@
   <header>
     <div class="nav-container">
       <div class="brand">D7H <span>Store</span></div>
-      <button class="cart-btn" onclick="openCart()">
-        السلة <span class="cart-count" id="cartCount">0</span>
-      </button>
+      <div class="nav-actions">
+        <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)">
+          <option value="SAR">🇸🇦 ريال (SAR)</option>
+          <option value="USD">🇺🇸 دولار (USD)</option>
+        </select>
+        <button class="cart-btn" onclick="openCart()">
+          السلة <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -482,14 +515,18 @@
     // رابط سيرفر الديسكورد الخاص بك
     const DISCORD_URL = "https://discord.gg/BzTNH4pZC2";
 
-    // قائمة المنتجات مربوطة بأسماء الصور الفعلية مع السعر السابق والحالي
+    // إعدادات العملات (سعر الصرف: 1 دولار = 3.75 ريال)
+    const USD_RATE = 3.75;
+    let currentCurrency = "SAR";
+
+    // قائمة المنتجات بالريال السعودي (النيترو صار 6 ريال)
     const products = [
       {
         id: 1,
         name: "ديسكورد نيترو قيمنق (رابط)",
         desc: "يشترط أن يكون عمر الحساب فوق الشهر، ويُستخدم لمرة واحدة فقط لأنه رابط تفعيل.",
         oldPrice: 42,
-        price: 5,
+        price: 6,
         image: "6C03F413-7ECA-4A9D-A35D-180919FBF08C.jpeg"
       },
       {
@@ -512,10 +549,33 @@
 
     let cart = [];
 
+    function formatPrice(sarAmount) {
+      if (currentCurrency === "USD") {
+        const usd = (sarAmount / USD_RATE).toFixed(2);
+        return { value: `$${usd}`, num: usd, unit: "دولار" };
+      }
+      return { value: `${sarAmount}`, num: sarAmount, unit: "ريال" };
+    }
+
+    function formatInline(sarAmount) {
+      if (currentCurrency === "USD") {
+        return `$${(sarAmount / USD_RATE).toFixed(2)}`;
+      }
+      return `${sarAmount} ريال`;
+    }
+
+    function changeCurrency(currency) {
+      currentCurrency = currency;
+      renderProducts();
+      updateCartUI();
+    }
+
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
       grid.innerHTML = products.map(p => {
         const discount = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+        const current = formatPrice(p.price);
+        const old = formatInline(p.oldPrice);
         return `
           <div class="card">
             <div class="card-media">
@@ -526,8 +586,8 @@
             <p>${p.desc}</p>
             <div class="card-footer">
               <div class="price-box">
-                <span class="old-price">${p.oldPrice} ريال</span>
-                <div class="price">${p.price} <span>ريال</span></div>
+                <span class="old-price">${old}</span>
+                <div class="price">${current.value} ${currentCurrency === "SAR" ? `<span>${current.unit}</span>` : ""}</div>
               </div>
               <button class="add-btn" onclick="addToCart(${p.id})">إضافة إلى السلة</button>
             </div>
@@ -560,26 +620,26 @@
       const itemsContainer = document.getElementById("cartItems");
       if (cart.length === 0) {
         itemsContainer.innerHTML = `<div class="empty-cart">السلة فارغة حالياً</div>`;
-        document.getElementById("cartTotal").textContent = "0 ريال";
+        document.getElementById("cartTotal").textContent = formatInline(0);
         return;
       }
 
-      let total = 0;
+      let totalSar = 0;
       itemsContainer.innerHTML = cart.map(item => {
-        const subTotal = item.price * item.qty;
-        total += subTotal;
+        const subTotalSar = item.price * item.qty;
+        totalSar += subTotalSar;
         return `
           <div class="cart-item">
             <div class="cart-item-info">
               <h4>${item.name}</h4>
-              <span>الكمية: ${item.qty} × ${item.price} ريال = ${subTotal} ريال</span>
+              <span>الكمية: ${item.qty} × ${formatInline(item.price)} = ${formatInline(subTotalSar)}</span>
             </div>
             <button class="remove-btn" onclick="removeFromCart(${item.id})">حذف</button>
           </div>
         `;
       }).join("");
 
-      document.getElementById("cartTotal").textContent = `${total} ريال`;
+      document.getElementById("cartTotal").textContent = formatInline(totalSar);
     }
 
     function openCart() {
@@ -606,12 +666,12 @@
         return;
       }
 
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const totalSar = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       let orderText = "طلب جديد من متجر D7H Store:\n";
       cart.forEach(item => {
-        orderText += `- ${item.name} (الكمية: ${item.qty}) = ${item.price * item.qty} ريال\n`;
+        orderText += `- ${item.name} (الكمية: ${item.qty}) = ${formatInline(item.price * item.qty)}\n`;
       });
-      orderText += `المجموع الكلي: ${total} ريال`;
+      orderText += `المجموع الكلي: ${formatInline(totalSar)}`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(orderText).catch(() => {});
