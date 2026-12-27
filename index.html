@@ -18,6 +18,7 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --success: #22c55e;
+      --discount-bg: #ef4444;
     }
 
     * {
@@ -169,6 +170,7 @@
     }
 
     .card-media {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 12px;
@@ -183,6 +185,21 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    /* شارة الخصم فوق يمين الصورة */
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--discount-bg);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      z-index: 2;
     }
 
     .card h3 {
@@ -205,8 +222,21 @@
       gap: 10px;
     }
 
+    .price-box {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .old-price {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+
     .price {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: #fff;
     }
@@ -221,12 +251,13 @@
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.2s;
+      white-space: nowrap;
     }
 
     .add-btn:hover {
@@ -451,12 +482,13 @@
     // رابط سيرفر الديسكورد الخاص بك
     const DISCORD_URL = "https://discord.gg/BzTNH4pZC2";
 
-    // قائمة المنتجات مربوطة بأسماء الصور التي رفعتها بالضبط
+    // قائمة المنتجات مربوطة بأسماء الصور الفعلية مع السعر السابق والحالي
     const products = [
       {
         id: 1,
         name: "ديسكورد نيترو قيمنق (رابط)",
         desc: "يشترط أن يكون عمر الحساب فوق الشهر، ويُستخدم لمرة واحدة فقط لأنه رابط تفعيل.",
+        oldPrice: 42,
         price: 5,
         image: "6C03F413-7ECA-4A9D-A35D-180919FBF08C.jpeg"
       },
@@ -464,6 +496,7 @@
         id: 2,
         name: "14 بوست سيرفر - شهر",
         desc: "يقوي سيرفرك ويرفع مستواه إلى المستوى 3 لمدة شهر كامل، ويمنحك خدمات ومميزات أفضل مثل جودة صوت وبث أعلى ورابط مخصص.",
+        oldPrice: 262,
         price: 10,
         image: "065CFFA7-C87B-4F41-B168-1C9463596116.jpeg"
       },
@@ -471,6 +504,7 @@
         id: 3,
         name: "14 بوست سيرفر - 3 أشهر",
         desc: "14 بوست لمدة 3 أشهر متواصلة بثبات كامل، يرفع سيرفرك إلى المستوى 3 ويمنحك كافة المميزات الحصرية بأفضل سعر وتوفير.",
+        oldPrice: 786,
         price: 13,
         image: "77DE9D27-D0D7-4D97-B496-7AD916C7DDAE.jpeg"
       }
@@ -480,19 +514,26 @@
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      grid.innerHTML = products.map(p => `
-        <div class="card">
-          <div class="card-media">
-            <img src="${p.image}" alt="${p.name}" />
+      grid.innerHTML = products.map(p => {
+        const discount = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+        return `
+          <div class="card">
+            <div class="card-media">
+              <span class="discount-badge">وفر ${discount}%</span>
+              <img src="${p.image}" alt="${p.name}" />
+            </div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="card-footer">
+              <div class="price-box">
+                <span class="old-price">${p.oldPrice} ريال</span>
+                <div class="price">${p.price} <span>ريال</span></div>
+              </div>
+              <button class="add-btn" onclick="addToCart(${p.id})">إضافة إلى السلة</button>
+            </div>
           </div>
-          <h3>${p.name}</h3>
-          <p>${p.desc}</p>
-          <div class="card-footer">
-            <div class="price">${p.price} <span>ريال</span></div>
-            <button class="add-btn" onclick="addToCart(${p.id})">إضافة إلى السلة</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function addToCart(id) {
