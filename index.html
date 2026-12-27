@@ -147,7 +147,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 20px;
     }
 
@@ -155,7 +155,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -168,29 +168,33 @@
       background: var(--card-hover);
     }
 
-    .card-icon {
+    .card-media {
       width: 100%;
-      height: 130px;
+      aspect-ratio: 16 / 9;
       border-radius: 12px;
       background: linear-gradient(135deg, #1e2235 0%, #2d3258 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.6rem;
       margin-bottom: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .card h3 {
       font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .card p {
       color: var(--muted);
       font-size: 0.92rem;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       flex-grow: 1;
     }
 
@@ -447,35 +451,28 @@
     // رابط سيرفر الديسكورد الخاص بك
     const DISCORD_URL = "https://discord.gg/BzTNH4pZC2";
 
-    // قائمة المنتجات (تقدر تعدل الأسماء والأسعار هنا بسهولة)
+    // قائمة المنتجات مربوطة بأسماء الصور التي رفعتها بالضبط
     const products = [
       {
         id: 1,
-        name: "ديسكورد نيترو قيمنق - شهر",
-        desc: "اشتراك رسمي ومضمون كامل المدة.",
-        price: 15,
-        icon: "🎮"
+        name: "ديسكورد نيترو قيمنق (رابط)",
+        desc: "يشترط أن يكون عمر الحساب فوق الشهر، ويُستخدم لمرة واحدة فقط لأنه رابط تفعيل.",
+        price: 5,
+        image: "6C03F413-7ECA-4A9D-A35D-180919FBF08C.jpeg"
       },
       {
         id: 2,
-        name: "ديسكورد نيترو بيسك - شهر",
-        desc: "إيموجيات مخصصة وبروفايل مميز.",
+        name: "14 بوست سيرفر - شهر",
+        desc: "يقوي سيرفرك ويرفع مستواه إلى المستوى 3 لمدة شهر كامل، ويمنحك خدمات ومميزات أفضل مثل جودة صوت وبث أعلى ورابط مخصص.",
         price: 10,
-        icon: "✨"
+        image: "065CFFA7-C87B-4F41-B168-1C9463596116.jpeg"
       },
       {
         id: 3,
-        name: "بوستات سيرفر - شهر (عدد 2)",
-        desc: "رفع مستوى السيرفر لمدة شهر كامل.",
-        price: 8,
-        icon: "🚀"
-      },
-      {
-        id: 4,
-        name: "بوستات سيرفر - 3 أشهر (عدد 2)",
-        desc: "توفير أكثر وثبات لمدة 3 أشهر.",
-        price: 20,
-        icon: "💎"
+        name: "14 بوست سيرفر - 3 أشهر",
+        desc: "14 بوست لمدة 3 أشهر متواصلة بثبات كامل، يرفع سيرفرك إلى المستوى 3 ويمنحك كافة المميزات الحصرية بأفضل سعر وتوفير.",
+        price: 13,
+        image: "77DE9D27-D0D7-4D97-B496-7AD916C7DDAE.jpeg"
       }
     ];
 
@@ -485,7 +482,9 @@
       const grid = document.getElementById("productsGrid");
       grid.innerHTML = products.map(p => `
         <div class="card">
-          <div class="card-icon">${p.icon}</div>
+          <div class="card-media">
+            <img src="${p.image}" alt="${p.name}" />
+          </div>
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
           <div class="card-footer">
