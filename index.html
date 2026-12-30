@@ -6,19 +6,20 @@
   <title>D7H Store | متجر اشتراكات ديسكورد</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #07060f;
-      --card: rgba(18, 16, 30, 0.85);
-      --card-hover: rgba(25, 22, 42, 0.95);
-      --border: rgba(139, 92, 246, 0.35);
+      --card: rgba(19, 17, 34, 0.86);
+      --card-hover: rgba(28, 24, 50, 0.96);
+      --border: rgba(139, 92, 246, 0.32);
       --accent: #5865f2;
+      --accent-2: #8b5cf6;
       --accent-hover: #4752c4;
-      --text: #f3f4f6;
-      --muted: #c4b5fd;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
       --success: #22c55e;
-      --discount-bg: #ef4444;
+      --danger: #ef4444;
     }
 
     * {
@@ -30,12 +31,11 @@
 
     body {
       background-color: var(--bg);
-      /* خلفية ديسكورد بنفسجية متوهجة بالكود فقط بدون رفع صور */
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(124, 58, 237, 0.32) 0%, transparent 42%),
-        radial-gradient(circle at 82% 78%, rgba(88, 101, 242, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.2) 0%, transparent 50%),
-        linear-gradient(180deg, #090714 0%, #0d0a1f 50%, #07060f 100%);
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.34) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(88, 101, 242, 0.26) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.22) 0%, transparent 48%),
+        linear-gradient(180deg, #090716 0%, #0e0b24 52%, #07060f 100%);
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
@@ -47,26 +47,41 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(9, 7, 20, 0.82);
+      background: rgba(9, 7, 22, 0.84);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+      padding: 14px 20px;
     }
 
     .nav-container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--text);
+      font-weight: 900;
       letter-spacing: 0.5px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.45);
     }
 
     .brand span {
@@ -79,9 +94,8 @@
       gap: 10px;
     }
 
-    /* محوّل العملات */
     .currency-select {
-      background: rgba(18, 16, 30, 0.95);
+      background: rgba(19, 17, 34, 0.96);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 9px 12px;
@@ -90,77 +104,57 @@
       font-weight: 700;
       cursor: pointer;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .currency-select:hover,
     .currency-select:focus {
       border-color: #a78bfa;
     }
 
     .cart-btn {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #6d28d9);
       color: #fff;
       border: none;
       padding: 10px 18px;
       border-radius: 10px;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: background 0.2s, transform 0.15s;
-      white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
+      box-shadow: 0 6px 18px rgba(88, 101, 242, 0.35);
+      transition: transform 0.15s, opacity 0.2s;
     }
 
     .cart-btn:hover {
-      background: var(--accent-hover);
       transform: translateY(-1px);
+      opacity: 0.95;
     }
 
     .cart-count {
       background: #fff;
-      color: var(--accent);
+      color: #4f46e5;
       border-radius: 999px;
       padding: 1px 8px;
       font-size: 0.85rem;
-      font-weight: 800;
+      font-weight: 900;
     }
 
     /* البانر الرئيسي */
     .hero {
-      max-width: 1100px;
-      margin: 42px auto 26px;
-      padding: 0 24px;
+      max-width: 1120px;
+      margin: 40px auto 26px;
+      padding: 0 20px;
       text-align: center;
     }
 
-    .hero h1 {
-      font-size: 2.3rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      text-shadow: 0 4px 24px rgba(139, 92, 246, 0.35);
-    }
-
-    .hero h1 span {
-      color: #a78bfa;
-    }
-
-    .hero p {
-      color: #e5e7eb;
-      font-size: 1.05rem;
-      max-width: 600px;
-      margin: 0 auto 20px;
-    }
-
     .hero-badge {
-      display: inline-block;
-      background: rgba(124, 58, 237, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.2);
       color: #ddd6fe;
       border: 1px solid rgba(167, 139, 250, 0.45);
-      backdrop-filter: blur(8px);
       padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.88rem;
@@ -168,24 +162,134 @@
       margin-bottom: 14px;
     }
 
-    /* شبكة المنتجات */
-    .products-section {
-      max-width: 1100px;
-      margin: 0 auto 95px;
-      padding: 0 24px;
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.3;
     }
 
-    .section-title {
-      font-size: 1.45rem;
+    .hero h1 span {
+      background: linear-gradient(90deg, #a78bfa, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    /* شريط المميزات والثقة */
+    .features-bar {
+      max-width: 1120px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-box {
+      background: rgba(19, 17, 34, 0.65);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(88, 101, 242, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .feature-box h4 {
+      font-size: 0.98rem;
       font-weight: 800;
-      margin-bottom: 22px;
-      border-right: 4px solid #8b5cf6;
-      padding-right: 12px;
+    }
+
+    .feature-box span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* أدوات التصفية والبحث */
+    .controls-bar {
+      max-width: 1120px;
+      margin: 0 auto 22px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(19, 17, 34, 0.85);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      border-color: #a78bfa;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      background: rgba(19, 17, 34, 0.88);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #a78bfa;
+    }
+
+    /* شبكة المنتجات */
+    .products-section {
+      max-width: 1120px;
+      margin: 0 auto 54px;
+      padding: 0 20px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 20px;
     }
 
@@ -194,11 +298,11 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
     .card:hover {
@@ -214,9 +318,9 @@
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
-      margin-bottom: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .card-media img {
@@ -226,31 +330,43 @@
       display: block;
     }
 
-    /* شارة الخصم فوق يمين الصورة */
     .discount-badge {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: var(--discount-bg);
+      background: var(--danger);
       color: #fff;
       padding: 4px 10px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       z-index: 2;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
+    .type-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(9, 7, 22, 0.78);
+      color: #ddd6fe;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
       font-weight: 700;
-      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
     .card p {
-      color: #d1d5db;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
       flex-grow: 1;
     }
 
@@ -259,6 +375,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .price-box {
@@ -268,22 +386,21 @@
     }
 
     .old-price {
-      font-size: 0.86rem;
-      color: #9ca3af;
+      font-size: 0.84rem;
+      color: #94a3b8;
       text-decoration: line-through;
-      font-weight: 500;
     }
 
     .price {
-      font-size: 1.3rem;
-      font-weight: 800;
+      font-size: 1.28rem;
+      font-weight: 900;
       color: #fff;
     }
 
     .price span {
-      font-size: 0.85rem;
-      color: #d1d5db;
-      font-weight: 500;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .add-btn {
@@ -293,7 +410,7 @@
       padding: 10px 14px;
       border-radius: 10px;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: background 0.2s;
       white-space: nowrap;
@@ -303,11 +420,65 @@
       background: var(--accent-hover);
     }
 
+    /* الأسئلة الشائعة */
+    .faq-section {
+      max-width: 1120px;
+      margin: 0 auto 90px;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      border-right: 4px solid #8b5cf6;
+      padding-right: 12px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    details.faq-item summary {
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: #a78bfa;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
     /* نافذة السلة */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
@@ -321,97 +492,106 @@
     }
 
     .modal {
-      background: rgba(18, 16, 30, 0.97);
+      background: rgba(18, 16, 30, 0.98);
       border: 1px solid var(--border);
       border-radius: 18px;
       width: 100%;
-      max-width: 460px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      max-width: 480px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
-    }
-
-    .modal-header h2 {
-      font-size: 1.3rem;
-      font-weight: 800;
     }
 
     .close-btn {
       background: transparent;
       border: none;
-      color: #9ca3af;
-      font-size: 1.5rem;
+      color: #94a3b8;
+      font-size: 1.6rem;
       cursor: pointer;
     }
 
-    .close-btn:hover {
-      color: #fff;
-    }
-
     .cart-items {
-      max-height: 260px;
+      max-height: 270px;
       overflow-y: auto;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 10px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .cart-item-info h4 {
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 0.96rem;
+      font-weight: 800;
     }
 
     .cart-item-info span {
-      font-size: 0.85rem;
-      color: #9ca3af;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .remove-btn {
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.16);
       color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      border: 1px solid rgba(239, 68, 68, 0.35);
       border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
+      padding: 4px 8px;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     .cart-total {
       display: flex;
       justify-content: space-between;
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 16px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      margin-bottom: 14px;
       padding-top: 8px;
     }
 
     .checkout-note {
-      background: rgba(88, 101, 242, 0.12);
+      background: rgba(88, 101, 242, 0.14);
       border: 1px solid rgba(88, 101, 242, 0.35);
       color: #c7d2fe;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       margin-bottom: 14px;
     }
 
     .checkout-btn {
       width: 100%;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #6d28d9);
       color: #fff;
       border: none;
       padding: 13px;
@@ -419,20 +599,15 @@
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .checkout-btn:hover {
-      background: var(--accent-hover);
     }
 
     .empty-cart {
       text-align: center;
-      color: #9ca3af;
+      color: #94a3b8;
       padding: 24px 0;
     }
 
-    /* إشعار التوست */
+    /* التوست */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -446,10 +621,9 @@
       font-size: 0.92rem;
       display: none;
       z-index: 300;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
 
-    /* أيقونة خدمة العملاء العائمة */
+    /* زر خدمة العملاء العائم */
     .support-widget {
       position: fixed;
       bottom: 22px;
@@ -463,7 +637,6 @@
 
     .support-menu {
       background: rgba(18, 16, 30, 0.96);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px;
@@ -479,9 +652,9 @@
     }
 
     .support-title {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: #9ca3af;
+      color: #94a3b8;
       padding: 2px 6px 6px;
       border-bottom: 1px solid var(--border);
     }
@@ -491,61 +664,45 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: #fff;
       padding: 9px 12px;
       border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 700;
-      transition: background 0.2s;
     }
 
     .support-link.discord {
-      background: rgba(88, 101, 242, 0.15);
-      border: 1px solid rgba(88, 101, 242, 0.35);
-    }
-
-    .support-link.discord:hover {
-      background: var(--accent);
+      background: rgba(88, 101, 242, 0.18);
+      border: 1px solid rgba(88, 101, 242, 0.4);
     }
 
     .support-link.tiktok {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .support-link.tiktok:hover {
-      background: #000;
-      border-color: #fe2c55;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .support-toggle {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #6d28d9);
       color: #fff;
       border: none;
-      height: 52px;
+      height: 50px;
       padding: 0 16px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
       box-shadow: 0 8px 24px rgba(88, 101, 242, 0.45);
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .support-toggle:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
     }
 
     footer {
       text-align: center;
-      padding: 24px;
-      background: rgba(9, 7, 20, 0.78);
+      padding: 22px;
+      background: rgba(9, 7, 22, 0.82);
       border-top: 1px solid var(--border);
-      color: #d1d5db;
+      color: var(--muted);
       font-size: 0.9rem;
     }
 
@@ -561,7 +718,10 @@
   <!-- الهيدر -->
   <header>
     <div class="nav-container">
-      <div class="brand">D7H <span>Store</span></div>
+      <div class="brand">
+        <div class="brand-logo">D7H</div>
+        <div>D7H <span>Store</span></div>
+      </div>
       <div class="nav-actions">
         <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)">
           <option value="SAR">🇸🇦 ريال (SAR)</option>
@@ -574,17 +734,70 @@
     </div>
   </header>
 
-  <!-- الواجهة -->
+  <!-- البانر -->
   <section class="hero">
-    <div class="hero-badge">تسليم سريع ومضمون عبر الديسكورد</div>
-    <h1>مرحباً بك في <span>D7H Store</span></h1>
-    <p>اختر اشتراكك، أضفه إلى السلة، واضغط إتمام الطلب لتحويلك مباشرة إلى سيرفر الديسكورد لإكمال الدفع والاستلام.</p>
+    <div class="hero-badge">⚡ تسليم سريع ومضمون عبر الديسكورد</div>
+    <h1>ارتقِ بحسابك وسيرفرك مع <span>D7H Store</span></h1>
+    <p>أفضل أسعار نيترو قيمنق وبوستات السيرفر بتوفير يصل إلى 98%. اختر اشتراكك وأتمم طلبك مباشرة داخل سيرفر الديسكورد.</p>
   </section>
+
+  <!-- شريط المميزات -->
+  <section class="features-bar">
+    <div class="feature-box">
+      <div class="feature-icon">⚡</div>
+      <div>
+        <h4>تسليم فوري</h4>
+        <span>تفعيل سريع بعد تأكيد الطلب بالتذكرة</span>
+      </div>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">💸</div>
+      <div>
+        <h4>توفير حتى 98%</h4>
+        <span>أقل الأسعار مع خيارات رابط وقفت</span>
+      </div>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">🛡️</div>
+      <div>
+        <h4>دعم فني متواصل</h4>
+        <span>خدمة عملاء عبر الديسكورد والتيك توك</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- فلاتر وبحث -->
+  <div class="controls-bar">
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="setFilter('all', this)">الكل</button>
+      <button class="tab-btn" onclick="setFilter('nitro', this)">نيترو</button>
+      <button class="tab-btn" onclick="setFilter('boost', this)">بوستات سيرفر</button>
+    </div>
+    <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن منتج..." oninput="renderProducts()" />
+  </div>
 
   <!-- المنتجات -->
   <section class="products-section">
-    <h2 class="section-title">الاشتراكات المتوفرة</h2>
     <div class="grid" id="productsGrid"></div>
+  </section>
+
+  <!-- الأسئلة الشائعة -->
+  <section class="faq-section">
+    <h2 class="section-title">الأسئلة الشائعة</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>وش الفرق بين نيترو الرابط ونيترو القفت؟</summary>
+        <p><strong>نيترو الرابط (6 ريال):</strong> يُستخدم مرة واحدة فقط ويشترط أن يكون عمر الحساب فوق الشهر. <strong>نيترو القفت (22 ريال):</strong> قفت رسمي تقدر تحطه وتفعّله في أي وقت بدون شروط الرابط.</p>
+      </details>
+      <details class="faq-item">
+        <summary>كيف أستلم طلبي بعد الإضافة للسلة؟</summary>
+        <p>اضغط على السلة ثم «إتمام الطلب»، بيتم نسخ تفاصيل طلبك تلقائياً وتحويلك لسيرفر الديسكورد — افتح تذكرة والصق الطلب هناك لإكمال الدفع والاستلام.</p>
+      </details>
+      <details class="faq-item">
+        <summary>هل أقدر أشتري أكثر من كمية لنفس المنتج؟</summary>
+        <p>نعم، من داخل السلة تقدر تزيد أو تنقص الكمية بأزرار + و − ويتحدث المجموع تلقائياً.</p>
+      </details>
+    </div>
   </section>
 
   <!-- نافذة السلة -->
@@ -609,29 +822,14 @@
   <!-- إشعار -->
   <div class="toast" id="toast">تمت الإضافة إلى السلة</div>
 
-  <!-- أيقونة خدمة العملاء العائمة -->
+  <!-- أيقونة خدمة العملاء -->
   <div class="support-widget">
     <div class="support-menu" id="supportMenu">
       <div class="support-title">تواصل مع خدمة العملاء</div>
-      <a href="https://discord.gg/BzTNH4pZC2" target="_blank" class="support-link discord">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
-        </svg>
-        سيرفر الديسكورد
-      </a>
-      <a href="https://www.tiktok.com/@qq3ttqq3tt" target="_blank" class="support-link tiktok">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-        </svg>
-        حساب التيك توك
-      </a>
+      <a href="https://discord.gg/BzTNH4pZC2" target="_blank" class="support-link discord">سيرفر الديسكورد</a>
+      <a href="https://www.tiktok.com/@qq3ttqq3tt" target="_blank" class="support-link tiktok">حساب التيك توك</a>
     </div>
-    <button class="support-toggle" onclick="toggleSupport()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      </svg>
-      خدمة العملاء
-    </button>
+    <button class="support-toggle" onclick="toggleSupport()">💬 خدمة العملاء</button>
   </div>
 
   <!-- الفوتر -->
@@ -645,10 +843,13 @@
     const DISCORD_URL = "https://discord.gg/BzTNH4pZC2";
     const USD_RATE = 3.75;
     let currentCurrency = "SAR";
+    let currentFilter = "all";
 
     const products = [
       {
         id: 1,
+        category: "nitro",
+        badge: "رابط",
         name: "ديسكورد نيترو قيمنق (رابط)",
         desc: "يشترط أن يكون عمر الحساب فوق الشهر، ويُستخدم لمرة واحدة فقط لأنه رابط تفعيل.",
         oldPrice: 42,
@@ -657,6 +858,8 @@
       },
       {
         id: 4,
+        category: "nitro",
+        badge: "قفت رسمي",
         name: "ديسكورد نيترو قيمنق (قفت)",
         desc: "قفت رسمي تقدر تحطه وتفعّله في أي وقت، مو زي الرابط اللي يُستخدم مرة وحدة فقط.",
         oldPrice: 42,
@@ -665,16 +868,20 @@
       },
       {
         id: 2,
+        category: "boost",
+        badge: "شهر كامل",
         name: "14 بوست سيرفر - شهر",
-        desc: "يقوي سيرفرك ويرفع مستواه إلى المستوى 3 لمدة شهر كامل، ويمنحك خدمات ومميزات أفضل مثل جودة صوت وبث أعلى ورابط مخصص.",
+        desc: "يقوي سيرفرك ويرفع مستواه إلى المستوى 3 لمدة شهر كامل، ويمنحك جودة صوت وبث أعلى ورابط مخصص.",
         oldPrice: 262,
         price: 10,
         image: "065CFFA7-C87B-4F41-B168-1C9463596116.jpeg"
       },
       {
         id: 3,
+        category: "boost",
+        badge: "3 أشهر",
         name: "14 بوست سيرفر - 3 أشهر",
-        desc: "14 بوست لمدة 3 أشهر متواصلة بثبات كامل، يرفع سيرفرك إلى المستوى 3 ويمنحك كافة المميزات الحصرية بأفضل سعر وتوفير.",
+        desc: "14 بوست لمدة 3 أشهر متواصلة بثبات كامل، يرفع سيرفرك إلى المستوى 3 بأفضل سعر وتوفير.",
         oldPrice: 786,
         price: 13,
         image: "77DE9D27-D0D7-4D97-B496-7AD916C7DDAE.jpeg"
@@ -685,10 +892,9 @@
 
     function formatPrice(sarAmount) {
       if (currentCurrency === "USD") {
-        const usd = (sarAmount / USD_RATE).toFixed(2);
-        return { value: `$${usd}`, num: usd, unit: "دولار" };
+        return { value: `$${(sarAmount / USD_RATE).toFixed(2)}`, unit: "" };
       }
-      return { value: `${sarAmount}`, num: sarAmount, unit: "ريال" };
+      return { value: `${sarAmount}`, unit: "ريال" };
     }
 
     function formatInline(sarAmount) {
@@ -704,9 +910,29 @@
       updateCartUI();
     }
 
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      grid.innerHTML = products.map(p => {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = products.filter(p => {
+        const matchCat = currentFilter === "all" || p.category === currentFilter;
+        const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:30px;">لا توجد منتجات مطابقة لبحثك</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
         const discount = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
         const current = formatPrice(p.price);
         const old = formatInline(p.oldPrice);
@@ -714,6 +940,7 @@
           <div class="card">
             <div class="card-media">
               <span class="discount-badge">وفر ${discount}%</span>
+              <span class="type-badge">${p.badge}</span>
               <img src="${p.image}" alt="${p.name}" />
             </div>
             <h3>${p.name}</h3>
@@ -721,9 +948,9 @@
             <div class="card-footer">
               <div class="price-box">
                 <span class="old-price">${old}</span>
-                <div class="price">${current.value} ${currentCurrency === "SAR" ? `<span>${current.unit}</span>` : ""}</div>
+                <div class="price">${current.value} ${current.unit ? `<span>${current.unit}</span>` : ""}</div>
               </div>
-              <button class="add-btn" onclick="addToCart(${p.id})">إضافة إلى السلة</button>
+              <button class="add-btn" onclick="addToCart(${p.id})">إضافة للسلة</button>
             </div>
           </div>
         `;
@@ -740,6 +967,16 @@
       }
       updateCartUI();
       showToast("تمت الإضافة إلى السلة ✅");
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
     }
 
     function removeFromCart(id) {
@@ -766,9 +1003,13 @@
           <div class="cart-item">
             <div class="cart-item-info">
               <h4>${item.name}</h4>
-              <span>الكمية: ${item.qty} × ${formatInline(item.price)} = ${formatInline(subTotalSar)}</span>
+              <span>${formatInline(item.price)} × ${item.qty} = ${formatInline(subTotalSar)}</span>
             </div>
-            <button class="remove-btn" onclick="removeFromCart(${item.id})">حذف</button>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+              <button class="remove-btn" onclick="removeFromCart(${item.id})">حذف</button>
+            </div>
           </div>
         `;
       }).join("");
@@ -795,7 +1036,7 @@
       toast.style.display = "block";
       setTimeout(() => {
         toast.style.display = "none";
-      }, 2200);
+      }, 2000);
     }
 
     function checkoutToDiscord() {
